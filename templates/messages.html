@@ -1,0 +1,25 @@
+{{define "messages"}}
+<div id="messages" hx-ext="sse" sse-connect="/events?after={{.LastID}}">
+  <div id="log" sse-swap="message" hx-swap="beforeend">
+    {{range .Messages}}{{template "message.html" .}}{{end}}
+  </div>
+</div>
+<script>
+  const box = document.getElementById("messages");
+  const scrollDown = () => { box.scrollTop = box.scrollHeight; };
+  scrollDown();
+  // Skip messages already on the page (e.g. replayed after a reconnect).
+  document.body.addEventListener("htmx:sseBeforeMessage", (e) => {
+    if (e.detail.lastEventId && document.getElementById("m" + e.detail.lastEventId)) {
+      e.preventDefault();
+    }
+  });
+  document.body.addEventListener("htmx:sseMessage", (e) => {
+    // If the extension has to reopen the stream, resume after the last message seen.
+    if (e.detail.lastEventId) {
+      box.setAttribute("sse-connect", "/events?after=" + e.detail.lastEventId);
+    }
+    scrollDown();
+  });
+</script>
+{{end}}

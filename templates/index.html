@@ -1,0 +1,11 @@
+{{template "head"}}
+<body class="join">
+<form method="post" action="/join">
+  <h1>🍿 Pipoca</h1>
+  <label for="user">Choose a username</label>
+  <input id="user" name="user" value="{{.User}}" maxlength="8" autocomplete="off" autofocus required>
+  {{with .Error}}<p class="error">{{.}}</p>{{end}}
+  <button>Enter chat</button>
+</form>
+</body>
+</html>

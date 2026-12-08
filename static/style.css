@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 16px/1.4 system-ui, sans-serif;
+  background: #1b1b1f; color: #e8e6e3;
+}
+input, button { font: inherit; padding: .5em .7em; border-radius: 6px; border: 1px solid #444; }
+input { background: #26262b; color: inherit; }
+button { background: #f5c542; color: #1b1b1f; border-color: #f5c542; font-weight: 600; cursor: pointer; }
+a { color: #f5c542; text-decoration: none; }
+
+/* Join page */
+body.join { display: grid; place-items: center; }
+body.join form { display: flex; flex-direction: column; gap: .6em; width: min(22em, 90vw); }
+body.join h1 { margin: 0 0 .3em; text-align: center; }
+.error { color: #ff7a7a; margin: 0; }
+
+/* Chat page */
+body.chat { display: flex; flex-direction: column; height: 100dvh; }
+#messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: .8em 1em; }
+#log { margin-top: auto; } /* stick messages to the bottom while there are few */
+.msg { display: flex; align-items: baseline; gap: .8em; padding: .15em 0; font-size: 1.2em; }
+.msg .user {
+  flex: none; min-width: 8ch; font-size: .72em; text-align: right; color: #f5c542;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600;
+  white-space: nowrap;
+}
+.msg .text { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+#send { display: flex; gap: .5em; align-items: center; padding: .7em 1em; border-top: 1px solid #333; background: #222227; }
+#send label { font-weight: 600; white-space: nowrap; }
+#send input { flex: 1; min-width: 0; }
+
+/* Screen page (projector): everything 50% larger */
+body.screen { font-size: 150%; }
+#qr { display: flex; align-items: center; justify-content: center; gap: 1em; padding: .8em; border-bottom: 1px solid #333; background: #222227; }
+#qr[hidden] { display: none; }
+#qr img { width: 8em; height: 8em; image-rendering: pixelated; background: #fff; padding: .3em; border-radius: 6px; }

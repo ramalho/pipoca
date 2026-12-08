@@ -1,0 +1,18 @@
+{{template "head"}}
+<body class="chat screen">
+<div id="qr">
+  <img src="/qr.png" alt="QR code to join the chat">
+  <div>Join the chat: <b>{{.JoinURL}}</b></div>
+</div>
+{{template "messages" .}}
+<script>
+  // C toggles the QR code.
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      document.getElementById("qr").hidden ^= true;
+      scrollDown();
+    }
+  });
+</script>
+</body>
+</html>

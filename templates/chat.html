@@ -1,0 +1,10 @@
+{{template "head"}}
+<body class="chat">
+{{template "messages" .}}
+<form id="send" hx-post="/messages" hx-swap="none" hx-on::after-request="if(event.detail.successful) this.reset()">
+  <label for="text"><a href="/" title="Change username">{{.User}}</a></label>
+  <input id="text" name="text" maxlength="500" autocomplete="off" autofocus required>
+  <button>Send</button>
+</form>
+</body>
+</html>
